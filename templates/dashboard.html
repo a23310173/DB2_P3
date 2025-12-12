@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Académico MongoDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: none; }
+        .card-header { background-color: #0d6efd; color: white; font-weight: bold; }
+        h1 { color: #343a40; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1 class="text-center">📊 Tablero de Control de Calificaciones</h1>
+    <p class="text-center text-muted">Datos generados en tiempo real mediante MongoDB Aggregation Pipelines</p>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    🎓 Promedios por Parcial según Carrera
+                </div>
+                <div class="card-body">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Carrera</th>
+                                <th>Promedio Parcial 1</th>
+                                <th>Promedio Parcial 2</th>
+                                <th>Promedio Parcial 3</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in carreras %}
+                            <tr>
+                                <td>{{ item.Carrera }}</td>
+                                <td>{{ item.P1 }}</td>
+                                <td>{{ item.P2 }}</td>
+                                <td>{{ item.P3 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    ⚠️ Materias con más Alumnos en Riesgo (>2 Reprobadas)
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for item in reprobados %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ item._id }}
+                            <span class="badge bg-danger rounded-pill">{{ item.Total_Reprobados }} alumnos</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    📈 Población y Rendimiento General
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Carrera</th>
+                                <th>Total Alumnos</th>
+                                <th>Promedio General</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in general %}
+                            <tr>
+                                <td>{{ item.Carrera }}</td>
+                                <td>{{ item.Total }}</td>
+                                <td>{{ item.Promedio }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
