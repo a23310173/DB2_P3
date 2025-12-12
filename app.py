@@ -4,8 +4,6 @@ from pymongo import MongoClient
 app = Flask(__name__)
 
 # --- CONFIGURACIÓN DE MONGODB ---
-# Asegúrate de que tu base de datos se llame 'Escuela' y la colección 'Calificaciones'
-# O ajusta estos nombres según tu entorno local.
 client = MongoClient('mongodb://localhost:27017/')
 db = client['Escuela']
 collection = db['Calificaciones']
